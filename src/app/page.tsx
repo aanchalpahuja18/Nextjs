@@ -24,6 +24,8 @@ import React from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
+import CloudImage from "../../public/pink_sky_pexels.jpg"
 
 const Home = () => {
   const router = useRouter();
@@ -41,6 +43,15 @@ const Home = () => {
     <div>
       <button onClick={() => navigate("login")} className='bg-blue-300 p-2 rounded-md text-white m-2 cursor-pointer'>Go to Login page</button> <br />
       <Link href="/colors" className='bg-blue-300 p-2 rounded-md text-white m-2 mt-4 cursor-pointer'>Go to Colors page</Link>
+
+      {/* Images  */}
+      <div>
+        {/* Internal Image  */}
+        <Image src={CloudImage} alt='Cloud Image' width={400} height={400}/> <br /> <br />
+
+        {/* External Image  */}
+        <Image src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEJAzu5aTrvg0yPTkww7slPkkHuIjxHKsxRnF6YOnvsQ&s=10" alt="Nature Image" width={400} height={400}/>
+      </div>
     </div>
   )
 }
