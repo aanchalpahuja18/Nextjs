@@ -6,16 +6,16 @@ import { motion } from 'framer-motion'
 import { cn } from '@/utils/cn'
 
 export const Example = () => (
-  <div className={'flex h-[700px] w-full flex-col justify-between rounded-lg bg-black text-white'}>
+  <div className={'flex h-175 w-full flex-col justify-between rounded-lg bg-black text-white'}>
     <div className="flex h-full w-full flex-col justify-center px-4 text-start sm:items-center sm:text-center">
       <div className="text-6xl font-bold">Users Love Interactions.</div>
       <div className="text-lg text-neutral-400">Hover over the illustration and you gonna see</div>
     </div>
     <Pointer name="Tony" className={'relative flex h-fit w-full items-end justify-center'}>
-      <div className={'relative h-[400px] w-full overflow-hidden'}>
+      <div className={'relative h-100 w-full overflow-hidden'}>
         <div className="relative flex h-full w-full justify-end pt-4">
           <AnimatedCursor text="Niko" />
-          <div className="relative z-[1] h-full w-3/4 rounded-tl-xl bg-white px-6 pt-6 shadow-xl md:w-7/12">
+          <div className="relative z-1 h-full w-3/4 rounded-tl-xl bg-white px-6 pt-6 shadow-xl md:w-7/12">
             <div className="flex w-full items-center justify-start gap-4 ">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +86,7 @@ export const Example = () => (
           </div>
         </div>
       </div>
-      <div className="absolute bottom-0 right-0  h-full w-3/4 rounded-full bg-gradient-to-br from-red-500 via-fuchsia-500 to-red-500 opacity-[0.3] blur-3xl" />
+      <div className="absolute bottom-0 right-0  h-full w-3/4 rounded-full bg-linear-to-br from-red-500 via-fuchsia-500 to-red-500 opacity-[0.3] blur-3xl" />
     </Pointer>
   </div>
 )
@@ -96,7 +96,7 @@ const AnimatedCursor: React.FC<{ className?: string; text: string }> = ({ classN
     initial={{ translateX: '0', translateY: '0' }}
     animate={{ translateX: ['0', '20px', '0'], translateY: ['0', '40px', '0'] }}
     transition={{ duration: 4, repeat: Infinity, bounce: 1 }}
-    className={'relative z-[2] flex items-center gap-4'}>
+    className={'relative z-2 flex items-center gap-4'}>
     <div
       className={cn(
         'w-fit rounded-full border border-red-500 bg-red-500 px-2 py-1 text-white',

@@ -14,7 +14,7 @@ const questions = [
 ]
 
 export const Faq = () => (
-  <div className="flex w-full max-w-[850px] items-start justify-center">
+  <div className="flex w-full max-w-212.5 items-start justify-center">
     <div className="w-full">
       <Accordion>
         {questions.map((e, i) => {
