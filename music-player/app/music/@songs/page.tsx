@@ -45,11 +45,9 @@ const SongsList = async () => {
     <div className='w-[96%] mx-auto px-4 '>
       <h2 className='text-3xl text-white mb-6 mt-8 font-bold'>Songs Collection</h2>
       <ul className='space-y-4'>
-        {songs.map((el) => {
-            
-            return (
-                <div>
-                    <Link href={`/music/${el.id}/`} key={el.id}></Link>
+        {songs.map((el) => (
+
+                <Link href={`/music/${el.id}/`} key={el.id}>
                 <li key={el.id} className='flex items-center justify-between p-3 hover:bg-[#2A2929] rounded-md cursor-pointer transition-all duration-200 ease-in-out transform hover:scale-105'>
                     <div className='flex items-center gap-5'>
                         <img src="" className='h-16 w-16 shrink-0 bg-gray-700 rounded-md' />
@@ -67,9 +65,9 @@ const SongsList = async () => {
                         <button className='text-lg font-bold'>:</button>
                     </div>
                 </li>
-                </div>
+                </Link>
             )
-        })}
+        )}
       </ul>
     </div>
   )
