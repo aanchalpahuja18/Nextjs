@@ -7,7 +7,7 @@ const InterceptedProduct = async ({params}: {params: {id: string}}) => {
 
   const product = products.find((el) => el.id === Number(id));
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+    <div className="fixed inset-0 flex items-center justify-center bg-black/80 z-50">
       <div className="bg-white p-8 rounded-lg shadow-lg text-center relative">
         <h1 className="text-3xl mb-4">{product?.name}</h1>
 
