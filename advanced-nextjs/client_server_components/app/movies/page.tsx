@@ -1,9 +1,15 @@
-import React from 'react'
+"use client"
+import React, { useEffect, useState } from 'react'
 
 const Movies = () => {
-    console.log("This message is coming from the server component")
+    const [name, setName] = useState("");
+
+    useEffect(() => {
+
+    }, [])
+    console.log("This message is coming from the client component")
   return (
-    <div>
+    <div onClick={() => console.log("Div clicked")}>
         Movies
     </div>
   )
