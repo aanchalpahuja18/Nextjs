@@ -7,9 +7,26 @@ import { PrismaClient } from "../generated/prisma/client.js";
 const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
 
+async function createMovie() {
+    const newMovie = await prisma.movie.create({
+        data: {
+            title: "Inception",
+            description: "A cinmatic experience that seemlessly blends with reality and dreams.",
+            genre: "Sci-Fi",
+            releaseDate: new Date("2010-07-16"),
+            ratings: 8.8,
+
+        }
+
+    })
+
+    console.log(newMovie);
+}
+
 //function which will allow us to run the queries to the database
 async function main() {
   //CRUD Operations:
+  await createMovie();
 }
 
 main()
