@@ -53,12 +53,57 @@ async function createManyMovies() {
     console.log(manyMovies)
 }
 
+async function getAllMovies(){
+    const movies = await prisma.movie.findMany();
+    console.log(movies)
+}
+
+async function getMovieById(movieId: number){
+    const movie = await prisma.movie.findUnique({
+        where: {
+            id: movieId
+        }
+    })
+
+    console.log("Movie found!", movie)
+}
+
+async function updateMovie(movieId: number, updatedTitle: string, updatedDescription: string){
+    const updatedMovie = await prisma.movie.update({
+        where: {id: movieId},
+        data: {
+            title: updatedTitle,
+            description: updatedDescription
+        }
+    })
+
+    console.log("Updated movie", updatedMovie)
+}
+
+async function deleteMovie(movieId: number){
+    const deletedMovie = await prisma.movie.delete({
+        where: {
+            id: movieId
+        }
+    })
+
+    console.log("Deleted movie is", deletedMovie);
+}
+
 //function which will allow us to run the queries to the database
 async function main() {
   //CRUD Operations:
 //   await createMovie();
 
-  await createManyMovies();
+//   await createManyMovies();
+
+    // await getAllMovies();
+
+    // await getMovieById(3);
+
+    // await updateMovie(4, "Suits", "Aura-farming series showing the legal drama")
+
+    await deleteMovie(2);
 }
 
 main()
