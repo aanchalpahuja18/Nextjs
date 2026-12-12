@@ -3,6 +3,37 @@ import {prisma} from "../utils/db"
 
 const Home = async () => {
 
+  //3. Update the todo:
+
+  async function updateTodo(formData: FormData) {
+    "use server"
+    const input = formData.get("input") as string;
+    const inputId = formData.get("inputId") as string;
+
+    await prisma.todo.update({
+      where: {
+        id: inputId
+      },
+      data: {
+        input: input
+      }
+    })
+  }
+
+  //4. delete todo:
+  async function deleteTodo(formData:FormData){
+    "use server"
+
+    const inputId = formData.get("inputId") as string;
+
+    await prisma.todo.delete({
+      where: {
+        id: inputId
+      }
+    })
+
+  }
+
   //2. Get the todo:
   const todos = await prisma.todo.findMany({
     select: {
@@ -39,14 +70,14 @@ const Home = async () => {
         {
           todos.map((el) => {
             return (
-              <form className="flex items-center justify-between space-x-4" key={el.id}>
+              <form action={updateTodo} className="flex items-center justify-between space-x-4" key={el.id}>
                 <input type="text" hidden name='inputId' value={el.id}/>
                 <input type="text" name='input' defaultValue={el.input} className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-300"
 />
 
                 <div className='flex space-x-2'>
                   <button type='submit' className='bg-pink-500 text-white py-1.5 px-4 rounded-lg hover:bg-pink-600 transition duration-300'>Save</button>
-                  <button className='bg-red-500 text-white py-1.5 px-4 rounded-lg hover:bg-red-600 transition duration-300'>Delete</button>
+                  <button className='bg-red-500 text-white py-1.5 px-4 rounded-lg hover:bg-red-600 transition duration-300' formAction={deleteTodo}>Delete</button>
                 </div>
               </form>
             )
