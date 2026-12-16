@@ -23,3 +23,10 @@ export async function addMovie(formData: FormData) {
 
     redirect("/all-movies")
 }
+
+export async function deleteMovie(formData: FormData) {
+  const movieId = formData.get("movieID") as string;
+  await prisma.movie.delete({ where: { id: movieId } });
+}
+  
+
