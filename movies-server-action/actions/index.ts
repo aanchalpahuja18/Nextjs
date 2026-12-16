@@ -1,7 +1,7 @@
 "use server"
 import { redirect } from "next/navigation";
 import {prisma} from "../utils/index"
-
+import { revalidatePath } from "next/cache";
 
 export async function addMovie(formData: FormData) {
     const title = formData.get("title") as string;
@@ -26,7 +26,35 @@ export async function addMovie(formData: FormData) {
 
 export async function deleteMovie(formData: FormData) {
   const movieId = formData.get("movieID") as string;
-  await prisma.movie.delete({ where: { id: movieId } });
+  console.log("Delete called with:", movieId, typeof movieId);
+
+  try {
+    const deleted = await prisma.movie.delete({ where: { id: movieId } });
+    console.log("Deleted:", deleted);
+  } catch (e) {
+    console.error("Delete failed:", e);
+    throw e;
+  }
+
+  revalidatePath("/all-movies");
 }
   
+
+export async function editMovie(formData: FormData) {
+    const id = formData.get("movieID") as string
+    const newTitle = formData.get("title") as string
+    const newDescription = formData.get("description") as string
+    const newImageUrl = formData.get("imageUrl") as string
+
+    await prisma.movie.update({
+        where: {
+            id: id
+        },
+        data: {
+            title: newTitle,
+            description: newDescription,
+            image: newImageUrl
+        }
+    })
+}
 

@@ -49,7 +49,7 @@ const ShowMovie = ({ data }: { data: MovieProps }) => {
         {/* Delete Button */}
         <form action={actions.deleteMovie} className="mt-4">
           <Input type="hidden" name="movieID" value={data.id} />
-          <Button className="bg-red-500 px-4 py-2 text-white">Delete</Button>
+          <Button className="bg-red-500 px-4 py-2 text-white" type="submit">Delete</Button>
         </form>
 
         {/* Edit Dialog */}
@@ -63,7 +63,7 @@ const ShowMovie = ({ data }: { data: MovieProps }) => {
             <DialogHeader>
               <DialogTitle>Edit Movie</DialogTitle>
 
-              <form className="space-y-4" action="">
+              <form className="space-y-4" action={actions.editMovie}>
                 <div>
                   <Label>Title</Label>
                   <Input
