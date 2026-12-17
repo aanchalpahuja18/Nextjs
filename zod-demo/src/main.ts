@@ -57,10 +57,19 @@
 
 //Arrays in ZOD: 
 
-import z from "zod"
+// import z from "zod"
 
-const hobbies = z.array(z.string());
+// const hobbies = z.array(z.string());
 
-const userHobbies = ["reading", "cooking", "coding"]
+// const userHobbies = ["reading", "cooking", "coding"]
 
-console.log(hobbies.parse(userHobbies))
+// console.log(hobbies.parse(userHobbies))
+
+//Enums in ZOD:
+
+import z from "zod";
+
+const roles = z.enum(["admin", "user", "guest"]);
+const user = "admin";
+
+console.log(roles.parse(user))
