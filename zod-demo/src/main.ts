@@ -35,18 +35,42 @@
 
 //Optional and Default values in ZOD:
 
-import {z} from "zod";
+// import {z} from "zod";
+
+// const userSchema = z.object({
+//   name: z.string(),
+//   age: z.number().optional(),
+//   country: z.string().default("India")
+// })
+
+// const user = {
+//   name: "Aanchal",
+//   age: 23,
+//   country: "UK"
+// }
+
+// console.log(userSchema.parse(user))
+
+
+//Nested objects in ZOD: 
+
+import {z} from "zod"
 
 const userSchema = z.object({
   name: z.string(),
-  age: z.number().optional(),
-  country: z.string().default("India")
+  address: z.object({
+    city: z.string(),
+    zipCode: z.string()
+  })
 })
 
 const user = {
   name: "Aanchal",
-  age: 23,
-  country: "UK"
+  address: {
+    city: "Nagpur",
+    zipCode: "440008"
+  }
 }
+
 
 console.log(userSchema.parse(user))
