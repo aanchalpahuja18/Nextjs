@@ -1,34 +1,52 @@
-//1. Importing zod:
-import { z} from "zod"
+// //1. Importing zod:
+// import { z} from "zod"
 
-//2. Creating zod schema / shape of my data:
+// //2. Creating zod schema / shape of my data:
+
+// const userSchema = z.object({
+//   name: z.string(),
+//   age: z.number(),
+//   email: z.email(),
+// })
+
+
+// //3. Creating actual data:
+
+// const userData = {
+//   name: "Aanchal", 
+//   age: 23,
+//   email: "aanchalpahuja34@gmail.com"
+// }
+
+// //4. Ask zod to validate our data
+// const validUser = userSchema.parse(userData)
+// console.log(validUser)
+
+// const validUser2 = userSchema.safeParse({
+//   name: "Parv",
+//   age: 19,
+//   email: "test@gmail.com"
+// })
+// console.log(validUser2)
+
+// if(!validUser2.success){
+//   console.log(validUser2.error.format())
+// }
+
+//Optional and Default values in ZOD:
+
+import {z} from "zod";
 
 const userSchema = z.object({
   name: z.string(),
-  age: z.number(),
-  email: z.email(),
+  age: z.number().optional(),
+  country: z.string().default("India")
 })
 
-
-//3. Creating actual data:
-
-const userData = {
-  name: "Aanchal", 
+const user = {
+  name: "Aanchal",
   age: 23,
-  email: "aanchalpahuja34@gmail.com"
+  country: "UK"
 }
 
-//4. Ask zod to validate our data
-const validUser = userSchema.parse(userData)
-console.log(validUser)
-
-const validUser2 = userSchema.safeParse({
-  name: "Parv",
-  age: 19,
-  email: "test@gmail.com"
-})
-console.log(validUser2)
-
-if(!validUser2.success){
-  console.log(validUser2.error.format())
-}
+console.log(userSchema.parse(user))
