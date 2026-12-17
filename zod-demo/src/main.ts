@@ -54,23 +54,13 @@
 
 //Nested objects in ZOD: 
 
-import {z} from "zod"
 
-const userSchema = z.object({
-  name: z.string(),
-  address: z.object({
-    city: z.string(),
-    zipCode: z.string()
-  })
-})
+//Arrays in ZOD: 
 
-const user = {
-  name: "Aanchal",
-  address: {
-    city: "Nagpur",
-    zipCode: "440008"
-  }
-}
+import z from "zod"
 
+const hobbies = z.array(z.string());
 
-console.log(userSchema.parse(user))
+const userHobbies = ["reading", "cooking", "coding"]
+
+console.log(hobbies.parse(userHobbies))
