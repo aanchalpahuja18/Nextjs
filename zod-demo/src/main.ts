@@ -67,9 +67,34 @@
 
 //Enums in ZOD:
 
+// import z from "zod";
+
+// const roles = z.enum(["admin", "user", "guest"]);
+// const user = "admin";
+
+// console.log(roles.parse(user))
+
+//zod infers TS:
+
 import z from "zod";
 
-const roles = z.enum(["admin", "user", "guest"]);
-const user = "admin";
+const userSchema = z.object({
+  name: z.string(),
+  age: z.number(),
+  email: z.email()
+})
 
-console.log(roles.parse(user))
+type User = z.infer<typeof userSchema>
+
+const validUser: User = {
+  name: "Aanchal",
+  age: 23,
+  email: "aanchalpahuja34@gmail.com"
+}
+
+try {
+  const parsedUser = userSchema.parse(validUser)
+  console.log("Valid user", parsedUser)
+} catch (error) {
+  console.error("Error", error)
+}
